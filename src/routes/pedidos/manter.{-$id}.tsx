@@ -83,9 +83,11 @@ function RouteComponent() {
       return isEditing
         ? apiClient.request('/pedido/{pedido_id}', 'put', {
             path: { pedido_id: id! },
-            body: { ...body, status },
+            body: { ...body, status, metodo_pagamento: 'PIX' },
           })
-        : apiClient.request('/pedido/', 'post', { body })
+        : apiClient.request('/pedido/', 'post', {
+            body: { ...body, metodo_pagamento: 'PIX' },
+          })
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ['orders'] })

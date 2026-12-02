@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "vite dev",
     "api-types": "node --env-file-if-exists=.env scripts/generate-api-types.ts",
+    "typecheck": "tsc --noEmit",
     "generate-routes": "tsr generate",
     "build": "vite build",
     "preview": "vite preview",
