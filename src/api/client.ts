@@ -50,6 +50,12 @@ type ResponseBody<TOperation> = TOperation extends {
     : never
   : never
 
+function isFormData(value: unknown): value is FormData {
+  return (
+    typeof value === 'object' && value !== null && value instanceof FormData
+  )
+}
+
 type TokenResponse = {
   access_token: string
   expires_in?: number
@@ -134,7 +140,7 @@ export class ApiClient {
     const hasBody = Object.hasOwn(requestOptions, 'body')
     const requestBody = Reflect.get(requestOptions, 'body')
 
-    if (hasBody && !(requestBody instanceof FormData)) {
+    if (hasBody && !isFormData(requestBody)) {
       headers.set('Content-Type', 'application/json')
     }
 
@@ -143,7 +149,7 @@ export class ApiClient {
       headers,
       signal: requestOptions.signal,
       body:
-        hasBody && requestBody instanceof FormData
+        hasBody && isFormData(requestBody)
           ? requestBody
           : hasBody
             ? JSON.stringify(requestBody)
