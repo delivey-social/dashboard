@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Link, useLocation } from '@tanstack/react-router'
+import { Link, useLocation, type FileRouteTypes } from '@tanstack/react-router'
 import { apiClient } from '#/api'
 import {
   BellIcon,
@@ -133,7 +133,7 @@ function NavItem({
 }: {
   icon: ReactNode
   label: string
-  to?: '/' | '/restaurantes'
+  to?: FileRouteTypes['to']
 }) {
   const className =
     'flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-500 transition hover:bg-slate-50 hover:text-slate-800'
