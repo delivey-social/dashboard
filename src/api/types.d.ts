@@ -271,6 +271,7 @@ export interface components {
             restaurant_id: string;
             /** Items */
             items: components["schemas"]["CreatePedidoRequestItem"][];
+            metodo_pagamento: components["schemas"]["MetodoPagamento"];
         };
         /** CreatePedidoRequestItem */
         CreatePedidoRequestItem: {
@@ -287,16 +288,73 @@ export interface components {
             /** Nome */
             nome: string;
         };
+        /** GetMenuResponse */
+        GetMenuResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Restaurante Id
+             * Format: uuid
+             */
+            restaurante_id: string;
+            /** Itens */
+            itens: components["schemas"]["MenuItem"][];
+        };
+        /** GetRestauranteResponse */
+        GetRestauranteResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Nome */
+            nome: string;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /** ListRestaurantesResponse */
+        ListRestaurantesResponse: {
+            /** Restaurantes */
+            restaurantes: components["schemas"]["Restaurante"][];
+        };
+        /** MenuItem */
+        MenuItem: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Nome */
+            nome: string;
+            /** Preco */
+            preco: number;
+        };
+        /**
+         * MetodoPagamento
+         * @enum {string}
+         */
+        MetodoPagamento: "PIX";
         /**
          * PedidoStatus
          * @enum {string}
          */
         PedidoStatus: "pending" | "confirmed" | "delivering" | "delivered" | "canceled";
+        /** Restaurante */
+        Restaurante: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Nome */
+            nome: string;
+        };
         /** UpdatePedidoRequest */
         UpdatePedidoRequest: {
             /**
@@ -311,6 +369,7 @@ export interface components {
             restaurant_id: string;
             /** Items */
             items: components["schemas"]["CreatePedidoRequestItem"][];
+            metodo_pagamento: components["schemas"]["MetodoPagamento"];
             status: components["schemas"]["PedidoStatus"];
         };
         /** ValidationError */
@@ -502,7 +561,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["GetMenuResponse"];
                 };
             };
             /** @description Validation Error */
@@ -734,7 +793,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["ListRestaurantesResponse"];
                 };
             };
         };
@@ -789,7 +848,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["GetRestauranteResponse"];
                 };
             };
             /** @description Validation Error */
